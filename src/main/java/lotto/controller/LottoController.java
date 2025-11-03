@@ -21,12 +21,16 @@ public class LottoController {
     }
 
     public void run() {
-        lottoService = new LottoService();
-        Amount amount = setPlayerLotto();
-        WinningLotto winningLotto = inputView.getWinningLotto();
-        Bonus bonus = inputView.getBonus(winningLotto);
-        List<List<Integer>> result = lottoService.getResult(winningLotto, bonus);
-        outputView.printFinalResult(result, amount);
+        try {
+            lottoService = new LottoService();
+            Amount amount = setPlayerLotto();
+            WinningLotto winningLotto = inputView.getWinningLotto();
+            Bonus bonus = inputView.getBonus(winningLotto);
+            List<List<Integer>> result = lottoService.getResult(winningLotto, bonus);
+            outputView.printFinalResult(result, amount);
+        } catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
     }
 
     public Amount setPlayerLotto() {
