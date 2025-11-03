@@ -24,4 +24,8 @@ public class PlayerLotto {
     public Lotto getLotto(int index) {
         return this.lottos.get(index);
     }
+
+    public boolean isContain(int bonus, int index) {
+        return lottos.get(index).isContain(bonus);
+    }
 }

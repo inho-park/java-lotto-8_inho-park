@@ -2,6 +2,7 @@ package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
 import lotto.domain.Amount;
+import lotto.domain.Bonus;
 import lotto.domain.WinningLotto;
 
 import static lotto.message.InputMessage.AMOUNT_INPUT_MESSAGE;
@@ -21,9 +22,10 @@ public class InputView {
         return new WinningLotto(winningLottoInput);
     }
 
-    public String getBonus() {
+    public Bonus getBonus(WinningLotto winningLotto) {
         printMessage(BONUS_INPUT_MESSAGE.getMessage());
-        return Console.readLine();
+        String bonusInput = Console.readLine();
+        return new Bonus(bonusInput, winningLotto);
     }
 
     private void printMessage(String message) {

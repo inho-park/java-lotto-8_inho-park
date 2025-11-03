@@ -23,4 +23,11 @@ public class Lotto {
                 .collect(Collectors.joining(", "));
     }
 
+    public boolean isContain(int bonus) {
+        return numbers.contains(bonus);
+    }
+
+    public int get(int index) {
+        return numbers.get(index);
+    }
 }

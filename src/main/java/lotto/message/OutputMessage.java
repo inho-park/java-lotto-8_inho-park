@@ -3,7 +3,7 @@ package lotto.message;
 public enum OutputMessage {
 
     PURCHASE_OUTPUT_MESSAGE("개를 구매했습니다."),
-    RESULT_OUTPUT_MESSAGE("당첨 통계\n---");
+    RESULT_HEAD_OUTPUT_MESSAGE("당첨 통계\n---\n");
 
     private final String message;
 

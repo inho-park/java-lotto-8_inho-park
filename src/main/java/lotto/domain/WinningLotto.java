@@ -8,10 +8,26 @@ import static lotto.message.ExceptionMessage.WINNING_HAS_6_EXCEPTION_MESSAGE;
 
 public class WinningLotto {
     private Lotto lotto;
+    private Bonus bonus;
 
     public WinningLotto(String input) {
         validate(input);
         setWinningLotto(input);
+    }
+
+    public boolean isContain(int bonus) {
+        return lotto.isContain(bonus);
+    }
+
+    public int getSameCount(Lotto checkTarget) {
+        int count = 0;
+        for (int i = 0; i < 6; i++) {
+            int num = checkTarget.get(i);
+            if (lotto.isContain(num)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     private void validate(String input) {
@@ -19,7 +35,7 @@ public class WinningLotto {
     }
 
     private void setWinningLotto(String input) {
-        StringTokenizer tokenizer = new StringTokenizer(input);
+        StringTokenizer tokenizer = new StringTokenizer(input, ",");
         // 입력 순서 유지를 위해 LinkedHashSet 사용
         Set<Integer> duplicateCheckNums = new LinkedHashSet<>();
         for (int i = 0; i < 6; i++) {
